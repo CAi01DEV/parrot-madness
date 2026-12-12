@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parrot Madness</title>
+
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark}
+body{
+    margin:0;
+    font-family:system-ui,sans-serif;
+    background:#071e21;
+    color:#f5ffe7;
+}
+main{
+    max-width:1100px;
+    margin:auto;
+    padding:22px;
+}
+header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+}
+h1{
+    margin:0;
+    font-size:clamp(23px,5vw,36px);
+    color:#dbff83;
+    letter-spacing:-1px;
+}
+small{color:#8eadaa}
+.stage{
+    position:relative;
+    margin:18px 0;
+    height:clamp(280px,48vh,480px);
+    overflow:hidden;
+    border-radius:24px;
+    border:1px solid #ffffff20;
+    background:radial-gradient(
+        ellipse at 50% 35%,
+        #417e4c,#123a30 60%,#071f23
+    );
+    display:grid;
+    place-items:center;
+    transition:background .4s;
+}
+.stage.horror{
+    background:radial-gradient(
+        ellipse,#642a38,#23152c 60%,#090a14
+    );
+}
+.stage.party{
+    background:radial-gradient(
+        ellipse,#7e4688,#283e72 65%,#102939
+    );
+}
+.bird{
+    width:min(340px,78%);
+    height:90%;
+    overflow:visible;
+    animation:breathe 3s ease-in-out infinite;
+}
+@keyframes breathe{
+    50%{transform:translateY(-7px) rotate(1deg)}
+}
+#pupils{transition:fill .3s}
+.horror #pupils{fill:#ff3434}
+.speaking{animation:mad .16s infinite alternate}
+@keyframes mad{
+    from{transform:rotate(-2deg)}
+    to{transform:rotate(2deg)}
+}
+.status{
+    position:absolute;
+    top:16px;
+    text-align:center;
+    color:#e4ffb5;
+    font-size:18px;
+    font-weight:700;
+}
+.profile{
+    position:absolute;
+    bottom:15px;
+    background:#081d20aa;
+    border-radius:20px;
+    padding:7px 18px;
+    font-size:13px;
+}
+.controls{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
+    gap:10px;
+}
+.control{
+    background:#102f32;
+    border:1px solid #ffffff12;
+    padding:11px;
+    border-radius:12px;
+}
+label{
+    display:block;
+    font-size:12px;
+    margin-bottom:7px;
+    color:#9cc1b8;
+}
+button,select{
+    border:1px solid #ffffff20;
+    background:#194348;
+    color:#fff;
+    border-radius:9px;
+    padding:11px;
+    font:inherit;
+    cursor:pointer;
+    width:100%;
+}
+button:hover{background:#286058}
+#mic{
+    background:#c9f778;
+    color:#183020;
+    font-weight:bold;
+}
+#mic.active{background:#ffbf69}
+input[type=range]{
+    width:100%;
+    accent-color:#ccf875;
+}
+.meter{
+    height:7px;
+    background:#102e30;
+    border-radius:10px;
+    overflow:hidden;
+    margin-top:14px;
+}
+#meter{
+    height:100%;
+    width:0%;
+    background:#bbff70;
+    transition:width .08s;
+}
+footer{
+    margin-top:10px;
+    color:#81aaa5;
+    font-size:11px;
+    text-align:center;
+}
+@media(max-width:600px){
+    main{padding:10px}
+    .stage{margin:10px 0}
+    .controls{grid-template-columns:repeat(2,1fr)}
+}
+
+/* CLEAN_INTERFACE_V1 */
+
+#profile {
+    display: none !important;
+}
+
+#status {
+    font-size: 13px;
+    font-weight: 500;
+    opacity: .8;
+}
+
+#birdSoundTest {
+    display: none !important;
+}
+
+</style>
+
+<link rel="stylesheet" href="animation.css">
+<link rel="stylesheet" href="polish.css">
+
+<meta name="description" content="Talk to a crazy parrot. Funny voices, ridiculous reactions and unpredictable madness. Free and private browser entertainment.">
+<meta name="theme-color" content="#071618">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+</head>
+
+<body>
+<main>
+<header>
+<div>
+<h1>PARROT MADNESS</h1>
+<small>He listens. He repeats. He has no filter.</small>
+</div>
+<small>VERSION 1.0</small>
+</header>
+
+<div class="stage" id="stage">
+<div class="status" id="status">Ready to cause chaos?</div>
+
+<svg class="bird" id="bird" viewBox="0 0 360 420">
+<defs>
+    <radialGradient id="featherHead" cx="30%" cy="20%">
+        <stop offset="0%" stop-color="#9aeb77"/>
+        <stop offset="45%" stop-color="#48bf58"/>
+        <stop offset="100%" stop-color="#13733e"/>
+    </radialGradient>
+
+    <linearGradient id="featherBody" x2="1" y2="1">
+        <stop stop-color="#59ca65"/>
+        <stop offset="100%" stop-color="#076746"/>
+    </linearGradient>
+
+    <radialGradient id="chest">
+        <stop stop-color="#fff5a2"/>
+        <stop offset="100%" stop-color="#d8a52a"/>
+    </radialGradient>
+
+    <linearGradient id="beak" x2=".3" y2="1">
+        <stop stop-color="#ffe3a2"/>
+        <stop offset="45%" stop-color="#ffb238"/>
+        <stop offset="100%" stop-color="#cf6d17"/>
+    </linearGradient>
+
+    <linearGradient id="wing" x2="1" y2="1">
+        <stop stop-color="#36c986"/>
+        <stop offset="100%" stop-color="#065244"/>
+    </linearGradient>
+</defs>
+
+    <ellipse cx="180" cy="391" rx="120" ry="15"
+        fill="#071919" opacity=".4"/>
+    <path d="M25 378 Q180 365 335 378"
+        stroke="#92623c" stroke-width="24"
+        stroke-linecap="round" fill="none"/>
+    <path d="M205 290 L285 375 L230 346 L196 380 Z"
+        fill="#08745b"/>
+    <ellipse cx="180" cy="265" rx="85" ry="104"
+        fill="url(#featherBody)"/>
+    <ellipse cx="165" cy="259" rx="59" ry="82"
+        fill="url(#chest)"/>
+    <g id="wings"><ellipse cx="235" cy="263" rx="42" ry="77"
+        transform="rotate(-18 235 263)"
+        fill="url(#wing)"/>
+    <ellipse cx="229" cy="245" rx="29" ry="52"
+        fill="#21b36c"/>
+    </g>
+<circle cx="180" cy="133" r="103"
+        fill="url(#featherHead)"/>
+    <path d="M133 48 Q109 4 165 38
+        Q184 -5 196 37 Q250 4 240 59"
+        fill="#71db75"/>
+    <g id="eyes"><ellipse cx="133" cy="119" rx="40" ry="46"
+        fill="#ffffdd"/>
+    <ellipse cx="225" cy="119" rx="40" ry="46"
+        fill="#ffffdd"/>
+    <g id="pupils" fill="#192c30">
+        <circle cx="140" cy="123" r="19"/>
+        <circle cx="218" cy="123" r="19"/>
+    </g>
+    <g fill="#fff">
+        <circle cx="145" cy="115" r="6"/>
+        <circle cx="223" cy="115" r="6"/>
+    </g>
+    </g>
+<g id="mouth">
+        <ellipse cx="180" cy="175" rx="35" ry="27"
+            fill="#613522"/>
+        <ellipse id="jaw" cx="180" cy="184"
+            rx="29" ry="20" fill="#d08827"/>
+    </g>
+    <path d="M135 152 Q180 119 225 152
+        Q227 183 180 201
+        Q139 182 135 152"
+        fill="url(#beak)"/>
+    <ellipse cx="163" cy="149" rx="13" ry="7"
+        fill="#ffd47b"/>
+    <g fill="#d99c36">
+        <ellipse cx="148" cy="365" rx="22" ry="11"/>
+        <ellipse cx="212" cy="365" rx="22" ry="11"/>
+    </g>
+</svg>
+
+<div class="profile" id="profile">Your ridiculous little friend</div>
+</div>
+
+<div class="controls">
+<div class="control">
+    <label>MICROPHONE</label>
+    <button id="mic">Start listening</button>
+</div>
+<div class="control">
+    <label>GAME MODE</label>
+    <select id="mode">
+        <option value="classic">Classic</option>
+        <option value="comedy">Comedy</option>
+        <option value="party">Party</option>
+        <option value="horror">Horror</option>
+        <option value="madness">Total Madness</option>
+    </select>
+</div>
+<div class="control">
+    <label>VOICE</label>
+    <select id="voice"><option value="-1">Random</option></select>
+</div>
+<div class="control">
+    <label>CHAOS LEVEL</label>
+    <input id="chaos" type="range" min="0" max="100" value="45">
+</div>
+<div class="control">
+    <label>SENSITIVITY</label>
+    <input id="sensitivity" type="range" min="0" max="100" value="55">
+</div>
+<div class="control">
+    <label>VOLUME</label>
+    <input id="volume" type="range" min="0" max="100" value="50">
+</div>
+</div>
+
+<div class="meter"><div id="meter"></div></div>
+
+<div style="padding:12px 0">
+<label style="cursor:pointer">
+<input id="family" type="checkbox" checked>
+Family Friendly
+</label>
+</div>
+
+<div class="controls" style="margin-top:10px">
+    <div class="control">
+        <label>
+            <input id="idleComments" type="checkbox" checked>
+            Idle Comments
+        </label>
+    </div>
+
+    
+</div>
+
+<footer>
+NordByte Labs · Local audio processing · No uploads
+</footer>
+</main>
+<script src="memory.js"></script>
+<script src="game.js"></script>
+<script src="personality.js"></script>
+<script src="animation.js"></script>
+</body>
+</html>
+
+<!-- LIVING_PARROT_V1 -->

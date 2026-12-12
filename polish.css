@@ -1,0 +1,126 @@
+/* PARROT MADNESS - FINAL UI */
+
+body {
+    min-height: 100dvh;
+    background:
+        radial-gradient(ellipse at 50% 0%, #173c30, transparent 65%),
+        #071618;
+}
+
+main {
+    max-width: 1000px;
+    padding: 24px;
+}
+
+h1 {
+    font-weight: 1000;
+    font-size: clamp(28px, 5vw, 42px);
+    letter-spacing: -1.8px;
+    color: #d7ff70;
+    text-shadow: 0 3px 20px #aaff0020;
+}
+
+header small {
+    font-size: 11px;
+    letter-spacing: .5px;
+}
+
+.stage {
+    height: clamp(320px, 54dvh, 550px);
+    border-radius: 28px;
+    border: 1px solid #ffffff20;
+    box-shadow: 0 15px 50px #00000040;
+}
+
+.bird {
+    width: min(390px, 85%);
+}
+
+#status {
+    background: #071c2090;
+    padding: 8px 18px;
+    border-radius: 30px;
+    backdrop-filter: blur(8px);
+    max-width: 90%;
+}
+
+.controls {
+    gap: 8px;
+}
+
+.control {
+    background: #102629;
+    border: 1px solid #ffffff0d;
+    border-radius: 14px;
+    padding: 12px;
+}
+
+.control:hover {
+    border-color: #baff702b;
+}
+
+#mic {
+    min-height: 48px;
+    background: linear-gradient(135deg, #e1ff9b, #9be94d);
+    font-weight: 800;
+    box-shadow: 0 4px 18px #aaff0020;
+}
+
+#mic.active {
+    background: linear-gradient(135deg, #ffc66d, #ff9857);
+}
+
+button, select {
+    min-height: 42px;
+}
+
+button:active {
+    transform: scale(.97);
+}
+
+button:focus-visible,
+select:focus-visible,
+input:focus-visible {
+    outline: 2px solid #caff70;
+    outline-offset: 3px;
+}
+
+#meter {
+    background: linear-gradient(90deg, #48cb70, #d7ff70);
+}
+
+footer {
+    opacity: .7;
+    letter-spacing: .5px;
+    padding: 12px 0;
+}
+
+@media (max-width: 600px) {
+    main {
+        padding: 12px;
+    }
+
+    .stage {
+        height: clamp(280px, 48dvh, 420px);
+        border-radius: 19px;
+    }
+
+    .controls {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    header {
+        flex-wrap: wrap;
+    }
+
+    select {
+        width: 100%;
+        min-width: 0;
+        font-size: 13px;
+    }
+
+    .control {
+        min-width: 0;
+        padding: 9px;
+    }
+}
